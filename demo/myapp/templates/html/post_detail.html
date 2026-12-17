@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'CSS/post_style.css' %}">
+  <title>{{ post.title }}</title>
+</head>
+<body>
+  <main>
+    <h1>{{ post.title }}</h1>
+    <p>Posted on {{ post.post_date }}</p>
+    <img src="{{ post.image.url }}" alt="{{ post.title }}">
+    <p>{{ post.paragraph }}</p>
+    <p>{{ post.more_details_for_the_dedicated_page }}</p>
+    <a href="{% url 'home' %}">Back to Home</a>
+  </main>
+</body>
+</html>

@@ -17,6 +17,21 @@
     <h1>Web Technologies Community</h1>
 
     <section>
+      <h2>Posts</h2>
+      {% for post in posts %}
+        <article class="card">
+          <h2 class="post-title">{{ post.title }}</h2>
+          <p class="post-date">Posted on {{ post.post_date }}</p>
+          <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small">
+          <p>{{ post.paragraph }}</p>
+          <a href="{% url 'post_detail' post.id %}">Detalii</a>
+        </article>
+      {% empty %}
+        <p>No posts yet.</p>
+      {% endfor %}
+    </section>
+
+    <section>
       <h2>Reviews</h2>
       <ul class="reviews">
         {% for review in reviews %}

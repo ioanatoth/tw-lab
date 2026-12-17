@@ -28,3 +28,13 @@ ul.reviews {
   border-radius: 0.5rem;
   background-color: #1e293b;
 }
+
+.post-date {
+  color: #94a3b8;
+}
+
+.img-small {
+  max-width: 250px;
+  height: auto;
+  border-radius: 0.4rem;
+}

@@ -1,12 +1,18 @@
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ReviewForm
-from .models import Review
+from .models import Post, Review
 
 
 def home(request):
     reviews = Review.objects.all().order_by("-date")
-    return render(request, "html/home.html", {"reviews": reviews})
+    posts = Post.objects.all().order_by("-post_date")
+    return render(request, "html/home.html", {"posts": posts, "reviews": reviews})
+
+
+def post_detail(request, post_id):
+    post = get_object_or_404(Post, pk=post_id)
+    return render(request, "html/post_detail.html", {"post": post})
 
 
 def joke_page(request):
